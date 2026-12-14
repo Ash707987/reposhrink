@@ -28,6 +28,10 @@ On a two-file Rust fixture with a 120-token ceiling, the output used 115 tokens.
 
 The graph is heuristic. Duplicate file stems, aliases, dynamic imports and TS re-exports may be ambiguous. This is a declaration map, not complete source or a compiler dependency graph. cl100k is a specific tokenizer, so leave headroom for other models. Inspect output for sensitive names and values. Cache and graph paths are overwritten. Choose dedicated files.
 
+## Install a release
+
+Download the executable for your operating system and architecture together with SHA256SUMS.txt from the same release. Compare the file digest with its entry before running. Linux and macOS users can run `shasum -a 256 FILE`, then `chmod +x FILE`. On Windows, use `Get-FileHash FILE -Algorithm SHA256` in PowerShell. Rename the verified executable to `reposhrink` (keep .exe on Windows) and put it on your PATH.
+
 ## Development
 
 Run `cargo test --locked --release` from the repository root. Open [docs/index.html](docs/index.html) locally for a visual quick start.
